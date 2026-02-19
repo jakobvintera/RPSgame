@@ -1,14 +1,3 @@
-/*
-1. Prompt Player Choice
-2. Generate Computer Choice
-3. Compare Choices (take choices as arguments)
-4. Increase Score of Round Winner
-5. Repeat until Game Winner is decided
-6. Announce Game Winner
-
-*/
-
-
 // Track points of human & computer
 let computerScore = 0;
 let humanScore = 0;
@@ -29,9 +18,10 @@ function playRound(humanChoice, computerChoice) {
     } else if(humanChoice === "SCISSORS" && computerChoice === "ROCK"){
       computerScore++;
     } else {
-      console.log("Tie, go again!") //(humanChoice === computerChoice)
+      console.log("Tie, go again!")
     }
 }
+
 
 // Prompt player choice
 function getHumanChoice(){
@@ -85,3 +75,13 @@ alert("Congratulations, you beat the Computer!");
 } else if (computerScore === 3){
   alert("Well, you lost to the Computer...");
   } else {}
+
+
+/*
+1. Prompt Player Choice
+2. Generate Computer Choice
+3. Compare Choices (take choices as arguments)
+4. Increase Score of Round Winner
+5. Repeat until Game Winner is decided
+6. Announce Game Winner
+*/
