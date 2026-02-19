@@ -29,7 +29,7 @@ function getHumanChoice(){
     let humanChoice = prompt("Choose: ROCK, PAPER or SCISSORS!");
 
     if (humanChoice == null){
-    alert("You canceled, the game restarts now :D");
+    alert("You canceled, go again :D");
     continue;}
 
     humanChoice = humanChoice.toUpperCase()
@@ -38,7 +38,7 @@ function getHumanChoice(){
       return humanChoice;
 
     } else {
-      alert("Wrong input!");
+      alert("Wrong input, go again :D");
     }
   }
 }
