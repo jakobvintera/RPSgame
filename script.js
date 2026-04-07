@@ -1,9 +1,9 @@
 const rockButton = document.querySelector("#rockBtn");
 const paperButton = document.querySelector("#paperBtn");
 const scissorsButton = document.querySelector("#scissorsBtn");
-const roundResult = document.querySelector(".result");
-const currentHumanScore = document.querySelector(".humanScore");
-const currentComputerScore = document.querySelector(".computerScore");
+const roundResult = document.querySelector(".pResult");
+let currentHumanScore = document.querySelector("#humanScore");
+let currentComputerScore = document.querySelector("#computerScore");
 
 rockButton.addEventListener("click", playRound);
 paperButton.addEventListener("click", playRound);
@@ -12,12 +12,20 @@ scissorsButton.addEventListener("click", playRound);
 let computerScore = 0;
 let humanScore = 0;
 
-//Compare choices & play game until end, then announce winner
+//Compare and announce choices, then announce winner
 function playRound(e) {
   let computerChoice = getComputerChoice();
   let humanChoice = e.target.dataset.name;
 
-  if (humanChoice === "ROCK" && computerChoice === "PAPER"){
+  roundResult.textContent= `You chose: ${humanChoice} and the computer chose: ${computerChoice}`;
+  currentHumanScore.textContent = humanScore;
+  currentComputerScore.textContent = computerScore;
+
+  if (humanScore === 3){
+    roundResult.textContent = "Congratulations, you beat the Computer!";
+  } else if (computerScore === 3){
+    roundResult.textContent = "Well, you lost to the Computer...";
+  } else if (humanChoice === "ROCK" && computerChoice === "PAPER"){
     computerScore++;
   } else if (humanChoice === "SCISSORS" && computerChoice === "PAPER"){
     humanScore++;
@@ -30,19 +38,12 @@ function playRound(e) {
   } else if(humanChoice === "SCISSORS" && computerChoice === "ROCK"){
     computerScore++;
   } else {
-    alert("Tie, go again!")
+    roundResult.textContent = "It's a tie, go again!";
   }
 
-  console.log(`Computer chose: ${computerChoice} and you chose: ${humanChoice}`);
-  console.log(`Computer:${computerScore}, Human:${humanScore}`);
+}
 
-    if (humanScore === 3) {
-      alert("Congratulations, you beat the Computer!");
-      } else if (computerScore === 3){
-      alert("Well, you lost to the Computer...");
-      } else {
-    }
- }
+
 
 
 // Generate computer choice randomly
@@ -58,14 +59,3 @@ if (randomNumber <= 0.33333){
 }
 return computerChoice;
 }
-
-
-
-/*
-1. Register Player Choice
-2. Generate Computer Choice
-3. Compare Choices
-4. Increase Score of Round Winner
-5. Repeat until Game Winner is decided
-6. Announce Game Winner
-*/

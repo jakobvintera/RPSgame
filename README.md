@@ -1,50 +1,44 @@
-# Rock Paper Scissors (Console Version)
+# Rock Paper Scissors
 
 A small JavaScript project built for **The Odin Project** foundations course.
 
-This program runs entirely in the browser console and lets you play a **best-of-5 Rock-Paper-Scissors game** against the computer.
+This project has two versions: a console-based prototype and a fully interactive DOM version playable in the browser.
 
 ---
 
 ## How to Play
 
 1. Open the project in your browser
-2. Open the developer console (`F12`)
-3. Enter your choice when prompted:
-
-   * `rock`
-   * `paper`
-   * `scissors`
-4. The game continues until either you or the computer reaches 3 points
-
-The current score is printed in the console after every round.
+2. Click Rock, Paper, or Scissors to make your choice
+3. The result and current score update automatically after each round
+4. First to 3 points wins
 
 ---
 
 ## Features
 
-* Input validation (prevents invalid entries)
-* Case-insensitive player input
+* Clickable buttons with icons instead of text prompts
+* Live score display updated after every round
+* Round result announced on the page
+* Winner announcement when a player reaches 3 points
 * Random computer choice
-* Automatic replay on tie
-* Best-of-5 scoring system
+* Tie detection
 
 ---
 
 ## What I Practiced
 
-This project focuses on core JavaScript fundamentals:
-
-* Functions & return values
-* Loops (`while`)
-* Conditionals
-* Program flow control
-* Separating logic from input/output
+* DOM selection and manipulation (`querySelector`, `textContent`)
+* Event listeners and the event object (`e.target`, `dataset`)
+* Refactoring existing code for a new environment
+* Separating game logic from UI updates
+* HTML data attributes (`data-*`) for passing values via the DOM
 
 ---
 
 ## Future Improvements
 
-* Replace prompts with buttons (DOM interaction)
-* Display score on the page instead of the console
-* Add simple UI styling
+* Disable buttons after game ends
+* Add a restart button to reset the game
+* Improve styling and layout
+* Animate round results
