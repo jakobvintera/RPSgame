@@ -1,48 +1,48 @@
-// Track points of human & computer
-let computerScore = 0;
-let humanScore = 0;
-
-
 const rockButton = document.querySelector("#rockBtn");
 const paperButton = document.querySelector("#paperBtn");
 const scissorsButton = document.querySelector("#scissorsBtn");
+const roundResult = document.querySelector(".result");
+const currentHumanScore = document.querySelector(".humanScore");
+const currentComputerScore = document.querySelector(".computerScore");
 
+rockButton.addEventListener("click", playRound);
+paperButton.addEventListener("click", playRound);
+scissorsButton.addEventListener("click", playRound);
 
-while (humanScore < 3 && computerScore < 3) {
-  rockButton.addEventListener("click", playRound);
-  paperButton.addEventListener("click", playRound);
-  scissorsButton.addEventListener("click", playRound);
+let computerScore = 0;
+let humanScore = 0;
+
+//Compare choices & play game until end, then announce winner
+function playRound(e) {
+  let computerChoice = getComputerChoice();
+  let humanChoice = e.target.dataset.name;
+
+  if (humanChoice === "ROCK" && computerChoice === "PAPER"){
+    computerScore++;
+  } else if (humanChoice === "SCISSORS" && computerChoice === "PAPER"){
+    humanScore++;
+  } else if(humanChoice === "ROCK" && computerChoice === "SCISSORS"){
+    humanScore++;
+  } else if(humanChoice === "PAPER" && computerChoice === "ROCK"){
+    humanScore++;
+  } else if (humanChoice === "PAPER" && computerChoice === "SCISSORS"){
+    computerScore++;
+  } else if(humanChoice === "SCISSORS" && computerChoice === "ROCK"){
+    computerScore++;
+  } else {
+    alert("Tie, go again!")
   }
 
+  console.log(`Computer chose: ${computerChoice} and you chose: ${humanChoice}`);
+  console.log(`Computer:${computerScore}, Human:${humanScore}`);
 
-if (humanScore === 3) {
-alert("Congratulations, you beat the Computer!");
-} else if (computerScore === 3){
-  alert("Well, you lost to the Computer...");
-  } else {}
-
-
-
-//Compare choices
-function playRound(computerChoice) {
-  humanChoice = (rockButton.dataset.name || paperButton.dataset.name || scissorsButton.dataset.name)
-
-    if (humanChoice === "ROCK" && computerChoice === "PAPER"){
-      computerScore++;
-    } else if (humanChoice === "SCISSORS" && computerChoice === "PAPER"){
-      humanScore++;
-    } else if(humanChoice === "ROCK" && computerChoice === "SCISSORS"){
-      humanScore++;
-    } else if(humanChoice === "PAPER" && computerChoice === "ROCK"){
-      humanScore++;
-    } else if (humanChoice === "PAPER" && computerChoice === "SCISSORS"){
-      computerScore++;
-    } else if(humanChoice === "SCISSORS" && computerChoice === "ROCK"){
-      computerScore++;
-    } else {
-      console.log("Tie, go again!")
+    if (humanScore === 3) {
+      alert("Congratulations, you beat the Computer!");
+      } else if (computerScore === 3){
+      alert("Well, you lost to the Computer...");
+      } else {
     }
-}
+ }
 
 
 // Generate computer choice randomly
