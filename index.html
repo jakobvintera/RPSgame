@@ -7,22 +7,32 @@
   <title>Document</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 
 <body>
   <h1>Play Rock, Paper, Scissors against the COMPUTER!</h1>
 
+  <h2> Current Score</h2>
   <div class="allScores">
-    <h2> Current Score</h2>
-    <h2 id="humanScore"> You = 0 </h2>
-    <h2> - </h2>
-    <h2 id="computerScore"> 0 = Computer</h2>
+    <div class="humanColumn">
+      <h2>You</h2>
+      <h2 id="humanScore">0</h2>
+    </div>
+    <div class="dashColumn">
+      <h2> - </h2>
+      <h2> - </h2>
+    </div>
+    <div class="computerColumn">
+      <h2>Computer</h2>
+      <h2 id=" computerScore">0</h2>
+    </div>
   </div>
 
   <div class="buttons">
-    <button id="rockBtn" data-name="ROCK">Rock</button>
-    <button id="paperBtn" data-name="PAPER">Paper</button>
-    <button id="scissorsBtn" data-name="SCISSORS">Scissors</button>
+    <button id="rockBtn" data-name="ROCK"><img src="images/stone-block-svgrepo-com.svg" /></button>
+    <button id="paperBtn" data-name="PAPER"><img src="images/paper-document-svgrepo-com.svg" /></button>
+    <button id="scissorsBtn" data-name="SCISSORS"><img src="images/scissor-svgrepo-com.svg" /></button>
   </div>
 
   <div class="result"> Result
