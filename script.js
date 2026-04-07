@@ -3,8 +3,30 @@ let computerScore = 0;
 let humanScore = 0;
 
 
+const rockButton = document.querySelector("#rockBtn");
+const paperButton = document.querySelector("#paperBtn");
+const scissorsButton = document.querySelector("#scissorsBtn");
+
+
+while (humanScore < 3 && computerScore < 3) {
+  rockButton.addEventListener("click", playRound);
+  paperButton.addEventListener("click", playRound);
+  scissorsButton.addEventListener("click", playRound);
+  }
+
+
+if (humanScore === 3) {
+alert("Congratulations, you beat the Computer!");
+} else if (computerScore === 3){
+  alert("Well, you lost to the Computer...");
+  } else {}
+
+
+
 //Compare choices
-function playRound(humanChoice, computerChoice) {
+function playRound(computerChoice) {
+  humanChoice = (rockButton.dataset.name || paperButton.dataset.name || scissorsButton.dataset.name)
+
     if (humanChoice === "ROCK" && computerChoice === "PAPER"){
       computerScore++;
     } else if (humanChoice === "SCISSORS" && computerChoice === "PAPER"){
@@ -23,34 +45,13 @@ function playRound(humanChoice, computerChoice) {
 }
 
 
-// Prompt player choice
-function getHumanChoice(){
-  while (true){
-    let humanChoice = prompt("Choose: ROCK, PAPER or SCISSORS!");
-
-    if (humanChoice == null){
-    alert("You canceled, go again :D");
-    continue;}
-
-    humanChoice = humanChoice.toUpperCase()
-
-    if (humanChoice === "ROCK" || humanChoice === "PAPER" || humanChoice === "SCISSORS") {
-      return humanChoice;
-
-    } else {
-      alert("Wrong input, go again :D");
-    }
-  }
-}
-
-
 // Generate computer choice randomly
 function getComputerChoice(){
 let randomNumber = Math.random();
 let computerChoice;
-if (randomNumber <= 0.33){
+if (randomNumber <= 0.33333){
   computerChoice = "ROCK";
-} else if(randomNumber > 0.66){
+} else if(randomNumber > 0.66666){
   computerChoice = "PAPER";
 } else {
   computerChoice = "SCISSORS";
@@ -59,28 +60,11 @@ return computerChoice;
 }
 
 
-//Play the game (best of 5)
-while (humanScore < 3 && computerScore < 3) {
-  let computerChoice = getComputerChoice();
-  let humanChoice = getHumanChoice();
-  console.log(`Computer chose: ${computerChoice} and you chose: ${humanChoice}`);
-  playRound(humanChoice, computerChoice);
-  console.log(`Computer:${computerScore}, Human:${humanScore}`);
-}
-
-
-//Announce winner
-if (humanScore === 3) {
-alert("Congratulations, you beat the Computer!");
-} else if (computerScore === 3){
-  alert("Well, you lost to the Computer...");
-  } else {}
-
 
 /*
-1. Prompt Player Choice
+1. Register Player Choice
 2. Generate Computer Choice
-3. Compare Choices (take choices as arguments)
+3. Compare Choices
 4. Increase Score of Round Winner
 5. Repeat until Game Winner is decided
 6. Announce Game Winner
