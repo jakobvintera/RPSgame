@@ -1,7 +1,9 @@
 const rockButton = document.querySelector("#rockBtn");
 const paperButton = document.querySelector("#paperBtn");
 const scissorsButton = document.querySelector("#scissorsBtn");
+const gameButtons = document.querySelectorAll("#rockBtn, #scissorsBtn, #paperBtn")
 const roundResult = document.querySelector(".pResult");
+const winner = document.querySelector(".winner");
 let currentHumanScore = document.querySelector("#humanScore");
 let currentComputerScore = document.querySelector("#computerScore");
 
@@ -18,14 +20,8 @@ function playRound(e) {
   let humanChoice = e.target.dataset.name;
 
   roundResult.textContent= `You chose: ${humanChoice} and the computer chose: ${computerChoice}`;
-  currentHumanScore.textContent = humanScore;
-  currentComputerScore.textContent = computerScore;
 
-  if (humanScore === 3){
-    roundResult.textContent = "Congratulations, you beat the Computer!";
-  } else if (computerScore === 3){
-    roundResult.textContent = "Well, you lost to the Computer...";
-  } else if (humanChoice === "ROCK" && computerChoice === "PAPER"){
+  if (humanChoice === "ROCK" && computerChoice === "PAPER"){
     computerScore++;
   } else if (humanChoice === "SCISSORS" && computerChoice === "PAPER"){
     humanScore++;
@@ -41,6 +37,16 @@ function playRound(e) {
     roundResult.textContent = "It's a tie, go again!";
   }
 
+  if (humanScore === 3){
+    winner.textContent = "Congratulations, you beat the Computer!";
+    gameButtons.forEach((element) => element.disabled = true);
+  } else if (computerScore === 3){
+    winner.textContent = "Game Over: You lost to the Computer...";
+    gameButtons.forEach((element) => element.disabled = true);
+  }
+
+  currentHumanScore.textContent = humanScore;
+  currentComputerScore.textContent = computerScore;
 }
 
 

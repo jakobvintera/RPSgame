@@ -56,4 +56,9 @@ div.result {
   flex-direction: column;
   align-items: center;
   color: rgb(108, 13, 0);
+
+}
+
+.winner, .pResult {
+  margin-top: 15px;
 }
